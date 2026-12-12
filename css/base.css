@@ -1,0 +1,34 @@
+/* ===== القواعد الأساسية ===== */
+*,*::before,*::after{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--fs-body)/1.75 var(--font);overflow-x:hidden;transition:background-color .3s,color .3s}
+h1,h2,h3,p,figure,dl,dd,ol,ul{margin:0;padding:0}
+ul,ol{list-style:none}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-weight:800;line-height:1.2;text-wrap:balance}
+p{text-wrap:pretty;max-width:60ch}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;inset-inline-start:var(--sp-2);top:-4rem;background:var(--ink);color:var(--paper);padding:var(--sp-1) var(--sp-2);border-radius:var(--r-sm);z-index:100}
+.skip:focus{top:var(--sp-1)}
+::selection{background:var(--green);color:var(--on-green)}
+
+/* المؤشر المخصص: لا يُفعَّل إلا مع فأرة دقيقة */
+html.has-cursor,html.has-cursor *{cursor:none!important}
+.cursor{position:fixed;inset:0;pointer-events:none;z-index:200;display:none}
+html.has-cursor .cursor{display:block}
+.cursor__ring,.cursor__dot{position:fixed;top:0;left:0;border-radius:50%;will-change:transform}
+.cursor__dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--green)}
+.cursor__ring{width:44px;height:44px;margin:-22px 0 0 -22px;border:1.5px solid var(--green);display:grid;place-items:center;
+  transition:width .25s var(--ease-out),height .25s var(--ease-out),margin .25s var(--ease-out),background-color .25s,border-color .25s}
+.cursor__label{font-size:.8125rem;font-weight:600;color:var(--on-green);opacity:0;transition:opacity .15s}
+.cursor.is-media .cursor__ring{width:92px;height:92px;margin:-46px 0 0 -46px;background:var(--green);border-color:var(--green)}
+.cursor.is-media .cursor__label{opacity:1}
+.cursor.is-small .cursor__ring{width:64px;height:64px;margin:-32px 0 0 -32px;background:color-mix(in srgb,var(--green) 18%,transparent)}
+.cursor.is-down .cursor__ring{transform-origin:center;scale:.92}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}

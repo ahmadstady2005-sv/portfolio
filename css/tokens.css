@@ -1,0 +1,25 @@
+/* ===== الرموز: الألوان، الخطوط، المسافات ===== */
+:root{
+  --font:"Poppins","Cairo",system-ui,sans-serif; /* Poppins للّاتيني، وCairo يتولّى العربية */
+  --paper:#F4EEE2; --paper-2:#EAE1CF; --ink:#1B1612; --ink-2:#5C5147;
+  --green:#2D6B43; --green-soft:#CFE0C6; --on-green:#F7F2E8; --line:rgba(27,22,18,.16);
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --r-sm:10px; --r-lg:24px;
+  /* مقياس مسافات على أساس 8px */
+  --sp-1:.5rem; --sp-2:1rem; --sp-3:1.5rem; --sp-4:2rem; --sp-5:3rem; --sp-6:4.5rem; --sp-7:7rem;
+  --gutter:clamp(1.25rem,4vw,3.5rem); --max:84rem;
+  --fs-hero:clamp(2.75rem,7.4vw,7rem);
+  --fs-h2:clamp(2rem,4.2vw,3.5rem);
+  --fs-h3:clamp(1.125rem,1.4vw,1.375rem);
+  --fs-body:1.0625rem;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#14110E; --paper-2:#1E1A16; --ink:#F2EBDD; --ink-2:#B3A798;
+    --green:#8CCB98; --green-soft:#223426; --on-green:#14110E; --line:rgba(242,235,221,.18);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#14110E; --paper-2:#1E1A16; --ink:#F2EBDD; --ink-2:#B3A798;
+  --green:#8CCB98; --green-soft:#223426; --on-green:#14110E; --line:rgba(242,235,221,.18);
+}
